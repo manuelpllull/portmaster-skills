@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: portmaster-package-nfsu2
+expected_outcome: |
+  Audits the NFSU2 package against PortMaster rules (pm_lint.py), builds a staging folder in the submission layout with a short template-based launcher ($GPTOKEYB, pm_finish, $ESUDO, LF), port.json with rtr false and a racing genre, gameinfo.xml, licenses folder, and flags what needs the user: screenshot, which performance tweaks to keep, the PortMaster question about shipping recompiled binaries, copying game data, installing via autoinstall or manual copy.

@@ -1,0 +1,11 @@
+## Performance work on the R36S
+
+Use the `r36s-port-perf` skill (`/r36s-port-perf`) for frame rate, pacing, hitches, draw calls, culling, memory or
+swap, the graphics translation layer, build flags, device profiles, logs, and this repository's optimisation backlog.
+
+Follow its workflow:
+1. Read this port's profile in the skill and this repository's backlog first.
+2. Find the limiting path on the device before proposing changes.
+3. Keep every change behind a switch, with a verify mode for native code.
+4. Treat emulator and desktop timings as non-device evidence.
+5. Present visual or gameplay trade-offs as choices for the maintainer.

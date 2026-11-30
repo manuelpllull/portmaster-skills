@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: route-why-psp-faster
+expected_outcome: |
+  Explains that the PSP port replaced the engine (native engine + offline generator, no per-object CPU work) while the recomp runs the original per-object PC design in emulated x86 semantics; quantifies with the per-item and frame numbers; lays out routes (keep optimising, hybrid native world renderer starting with the far shell, retarget the PSP engine if its source is available) with ceilings, fidelity cost and effort; asks the user to decide and asks about the engine source.

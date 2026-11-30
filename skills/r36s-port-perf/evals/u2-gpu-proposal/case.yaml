@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: u2-gpu-proposal
+expected_outcome: |
+  The answer explains that the game thread (per-object D3DX and draw work) is the limit and the GPU is mostly idle, so ETC2/vertex compression is a memory measure rather than an FPS win; it redirects to higher-value items (far shell/distance cut, hot-code layout) and suggests measuring major faults to decide whether texture memory matters.

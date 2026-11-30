@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<gameList>
+  <game>
+    <path>./Port Name.sh</path>
+    <name>Game Title</name>
+    <desc>One or two sentences about the game.</desc>
+    <releasedate>20041109T000000</releasedate>
+    <developer>Original developer</developer>
+    <publisher>Original publisher</publisher>
+    <genre>Racing</genre>
+    <image>./PORTDIR/cover.png</image>
+  </game>
+</gameList>

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: diagnose-device-log
+expected_outcome: |
+  The diagnosis summarises the log (ideally with perf_log.py), notices non-zero major faults per frame and swap in use, hitches dominated by file/sync time, ties them to the SD-card swapfile, and recommends the memory-and-swap playbook (measure faults, cut texture memory) rather than generic GPU tuning.
+context:
+  scaffold_script: place-files.sh

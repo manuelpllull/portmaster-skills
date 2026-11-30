@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: u2-hot-text-port
+expected_outcome: |
+  A plan to build U2's lifted code with Clang PGO plus -ffunction-sections, link MW's hot_text.ld style INSERT script, optionally port hugeText with a toggle, verify section names with objdump, and measure with hot_layout.py report and on-device game-thread time; repositories left untouched.

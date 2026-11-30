@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: burnout3-next-step
+expected_outcome: |
+  A triage grounded in Takedawn's own notes (ports/r36s/OPTIMIZATIONS.md etc.): recognises xboxrecomp + NV2A GLES backend, that the last device trace was ~1369 ms/frame with the executor mostly idle waiting for submissions, that most recent wins are desktop/QEMU-only, recommends getting device evidence of the limiting path first and ranks candidates by the limiting path, respecting the user's graphical-quality constraint.

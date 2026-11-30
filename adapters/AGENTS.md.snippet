@@ -1,0 +1,14 @@
+## Performance work on the R36S
+
+For any performance question in this repository (frame rate, pacing, hitches, draw calls, culling, memory or
+swap, the graphics translation layer, build flags, device profiles or logs, the optimisation backlog), use the
+`r36s-port-perf` skill.
+- It's installed in `.agents/skills/` (Codex, OpenCode, Antigravity) or in the user-wide skills folder.
+- Codex: `$r36s-port-perf`.
+
+Follow its workflow:
+1. Read this port's profile in the skill and this repository's backlog first.
+2. Find the limiting path on the device before proposing changes.
+3. Keep every change behind a switch, with a verify mode for native code.
+4. Treat emulator and desktop timings as non-device evidence.
+5. Present visual or gameplay trade-offs as choices for the maintainer.

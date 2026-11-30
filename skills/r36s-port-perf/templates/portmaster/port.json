@@ -1,0 +1,31 @@
+{
+  "version": 4,
+  "name": "PORTDIR.zip",
+  "items": [
+    "Port Name.sh",
+    "PORTDIR/"
+  ],
+  "items_opt": null,
+  "attr": {
+    "title": "Game Title",
+    "porter": [
+      "Your Name"
+    ],
+    "desc": "One or two sentences about the game.",
+    "desc_md": null,
+    "inst": "Copy your own game files into PORTDIR/gamedata. Required: list the files and folders.",
+    "inst_md": null,
+    "genres": [
+      "racing"
+    ],
+    "image": null,
+    "rtr": false,
+    "exp": true,
+    "runtime": [],
+    "min_glibc": "",
+    "reqs": [],
+    "arch": [
+      "aarch64"
+    ]
+  }
+}

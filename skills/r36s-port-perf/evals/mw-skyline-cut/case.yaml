@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: mw-skyline-cut
+expected_outcome: |
+  A recommendation that keeps the distance cut and replaces far geometry with a cheap pre-merged far shell drawn natively (bypassing D3DX), citing MW's measured cut numbers and the PSP shell evidence, with steps, risks (fog/lighting match in MW) and a device measurement plan.
