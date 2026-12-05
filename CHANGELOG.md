@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.4.0 — 2026-12-05
+- **DeviceHub**: `core/devicehub.md` and a SKILL.md section. The agent uses the user's DeviceHub for devices and asks for its folder with a decision pop-up if none is saved. `install.ps1` shows a folder pop-up and `install.sh` prompts; the path is saved per user, never hard-coded.
+
 ## 2.3.0 — 2026-12-05
 - **Official-port assessment**: `core/official-port.md` checks whether a port could be accepted into PortMaster-New or multiverse, from the crew's content rules R1–R22 (as collected in the *Complete PortMaster Porting Reference*, rev. 2026-12-04): no shipped or PC-translated game code, on-device recomp only, vetted decomps to multiverse, no leaks, no AI-generated decomps or recomps, legal copies only, no DRM workarounds, tool rules for apps, plus packaging and testing. Verdicts: eligible, eligible after changes, unknown, not eligible. It is run only when asked and never blocks development.
 - `core/portmaster.md` §7, §10 and §11, `workflows/portmaster-package.md` step 8, the SKILL.md mode table and principles, and the port template point to it.

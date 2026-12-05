@@ -72,6 +72,11 @@ python3 tools/validate_skill.py && sh install.sh
 sh install.sh --project ~/src/nfsmwpc-recompiled-r36s
 ```
 
+**DeviceHub (optional).** If you share test handhelds with
+[DeviceHub](https://github.com/Knifethrower/DeviceHub), the installer asks for its folder (a pop-up on Windows, a
+prompt in `install.sh`) and saves it in `~/.config/r36s-port-perf/devicehub-dir`. Pass `-DeviceHub <folder>` or
+`--devicehub <folder>` to set or change it. If it was never saved, the agent asks the first time it needs a device.
+
 | Agent | User-wide folder | Project folder |
 |---|---|---|
 | Claude Code | `~/.claude/skills/` | `.claude/skills/` |
