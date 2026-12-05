@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.3.0 — 2026-12-05
+- **Official-port assessment**: `core/official-port.md` checks whether a port could be accepted into PortMaster-New or multiverse, from the crew's content rules R1–R22 (as collected in the *Complete PortMaster Porting Reference*, rev. 2026-12-04): no shipped or PC-translated game code, on-device recomp only, vetted decomps to multiverse, no leaks, no AI-generated decomps or recomps, legal copies only, no DRM workarounds, tool rules for apps, plus packaging and testing. Verdicts: eligible, eligible after changes, unknown, not eligible. It is run only when asked and never blocks development.
+- `core/portmaster.md` §7, §10 and §11, `workflows/portmaster-package.md` step 8, the SKILL.md mode table and principles, and the port template point to it.
+
 ## 2.2.0 — 2026-11-14
 - **PortMaster packaging and device install**: `core/portmaster.md` (layout, names, port.json v4 schema and genres, gameinfo.xml, screenshot, licenses, launcher structure and AGENTS.md rules, gptokeyb, libraries, rejection causes, testing matrix, install paths per CFW, submission to PortMaster-New, open question on recompiled commercial binaries), `workflows/portmaster-package.md`, `playbooks/portmaster-conformance.md` (with an audit of every port), `templates/portmaster/` (launcher.sh, port.json, gameinfo.xml, README.md).
 - Scripts: `pm_lint.py` (PortMaster CI and AGENTS.md checks) and `pm_package.py` (release zip; install by autoinstall or manual copy to a mounted SD card or over scp).

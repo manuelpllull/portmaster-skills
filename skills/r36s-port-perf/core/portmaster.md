@@ -137,6 +137,7 @@ Real "files needed" examples are celeste and stardewvalley in PortMaster-New: `r
   - a `gameinfo.xml` out of sync with the files.
 - **Packaging mistakes:** licenses in subfolders; a screenshot that isn't 640×480; nested duplicate folders; `.gitkeep` files.
 - **Hard no:** DRM-bypass or Steam-emulator tooling, and dropping an earlier porter's credit.
+- **Not eligible at all** (core/official-port.md): prebuilt recompiled games, leaked code, AI-generated decomps, extracted game assets.
 - **PR hygiene:** one feature branch per port. Push fixes to the open PR instead of resubmitting.
 
 ## 8. Testing matrix (AGENTS.md: testing on one device only gets the port rejected)
@@ -191,7 +192,7 @@ Folders on the device. On a PC with the card mounted, use the drive of the ROMs 
 5. Run `python3 tools/build_release.py` to build zips into `releases/` for testers (e.g. on PortMaster's Discord).
 6. Open a PR from a feature branch. CI checks it, then the PortMaster crew reviews it.
 
-**Submitting is publishing.** It needs the user's explicit go-ahead, and the questions in §11 settled first.
+**Submitting is publishing.** It needs the user's explicit go-ahead, the questions in §11 settled first, and the assessment in core/official-port.md. Say in the PR if AI helped write or debug the port (Discord rule 9).
 
 ## 11. Open questions for recompiled commercial games (ask the PortMaster crew first)
 
@@ -204,5 +205,11 @@ Before submitting any of these ports, the user should ask the PortMaster crew (D
 contact@portmaster.games) whether such binaries are acceptable, or whether the port must instead build or
 recompile from the player's own executable. Not every port can do the latter: the NFS builds take ~30 minutes
 on a 12-core PC.
+
+Update 2026-12-05: the reference collected from the crew (Part 0, R13) answers the question. A recompiled
+commercial game is accepted only when the **translator** ships and runs on the device against the player's own
+copy at first launch. A prebuilt translated binary, and any PC-side translation step or desktop tool, are not
+accepted. Recomp and decomp ports are also routed to multiverse in some cases (R8, R14). The full check is
+core/official-port.md.
 
 Present this as an open question for the user to settle. It isn't legal advice, and it isn't a decision for the agent.

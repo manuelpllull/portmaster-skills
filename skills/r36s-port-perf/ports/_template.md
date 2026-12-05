@@ -40,7 +40,7 @@ A / B / C / C′ (core/routes.md), and any decision the user recorded.
 Port-specific rows also go into core/tried-and-failed.md when the lesson generalises.
 
 ## Packaging (PortMaster)
-Package folder, launcher name and length, port.json state, metadata present (screenshot, gameinfo.xml, licenses), files ≥ 90 MB, `pm_lint.py` result, how it is installed on the device.
+Package folder, launcher name and length, port.json state, metadata present (screenshot, gameinfo.xml, licenses), files ≥ 90 MB, `pm_lint.py` result, how it is installed on the device. Official-port verdict and date, if assessed (core/official-port.md).
 
 ## Playbook status
 | Playbook | Status here |

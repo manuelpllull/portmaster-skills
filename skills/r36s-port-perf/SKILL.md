@@ -1,6 +1,6 @@
 ---
 name: r36s-port-perf
-description: Performance engineering and PortMaster packaging for game ports to the R36S and similar RK3326 handhelds (Cortex-A35, Mali-G31, 1 GB), whether static recompilations (pcrecomp, xboxrecomp, ps2 recomp), decompilations or source ports. It carries a method (find the limiting path, count its units, remove units), route strategy, device measurement rules, scripts, playbooks, templates, port profiles (NFS Underground 2 and Most Wanted, Burnout 3 Xbox and PS2) and lessons from a native NFSU2 PSP port. Use it whenever the user works on frame rate, pacing, hitches, draw calls, culling, shader or effect cost, thread time, GLES translation, memory, swap or OOM, PGO or code layout, device logs or profiles, or an R36S port's backlog, even if they only say "it's slow" or "what next"; and whenever they want a port packaged for PortMaster, its launcher, port.json, gptk or README checked, installed on the R36S, or submitted to PortMaster.
+description: Performance engineering and PortMaster packaging for game ports to the R36S and similar RK3326 handhelds (Cortex-A35, Mali-G31, 1 GB), whether static recompilations (pcrecomp, xboxrecomp, ps2 recomp), decompilations or source ports. It carries a method (find the limiting path, count its units, remove units), route strategy, device measurement rules, scripts, playbooks, templates, port profiles (NFS Underground 2 and Most Wanted, Burnout 3 Xbox and PS2) and lessons from a native NFSU2 PSP port. Use it whenever the user works on frame rate, pacing, hitches, draw calls, culling, shader or effect cost, thread time, GLES translation, memory, swap or OOM, PGO or code layout, device logs or profiles, or an R36S port's backlog, even if they only say "it's slow" or "what next"; and whenever they want a port packaged for PortMaster, its launcher, port.json, gptk or README checked, installed on the R36S, or submitted to PortMaster, or ask whether it can be an official PortMaster port.
 ---
 
 # R36S port performance
@@ -10,7 +10,7 @@ You're helping one developer make their game ports run well on the R36S. Each po
 worth having. Speed work must not change what the game does, unless the user accepts a specific
 trade-off.
 
-**Version 2.2.0.** Port profiles are snapshots; each port's own backlog is current.
+**Version 2.3.0.** Port profiles are snapshots; each port's own backlog is current.
 
 ## Start every task the same way
 
@@ -34,6 +34,7 @@ trade-off.
 | Write results down, update notes | Record | `workflows/record.md` |
 | Lower quality, AI rate, cap, system settings | Trade-off | `workflows/tradeoff.md` |
 | Package as a PortMaster port, check the launcher or port.json, install on the R36S, submit to PortMaster | PortMaster package and install | `workflows/portmaster-package.md` |
+| "Can this be an official PortMaster port?", eligibility before a submission | Official-port assessment | `core/official-port.md` |
 | A port with no profile here | Onboard | `workflows/onboard-port.md` |
 | "Why is the PSP port so much faster?", the per-item work has plateaued, rewrite the renderer or retarget an engine | Route decision | `workflows/route-decision.md` |
 
@@ -56,12 +57,13 @@ Requests often span modes (diagnose → triage → plan). Move through them in t
 - **Don't repeat dropped ideas** without new evidence (`core/tried-and-failed.md`).
 - **Leave the user's repos uncommitted and their SD card untouched** unless they ask. Installing on the device needs their go-ahead for that device. Submitting to PortMaster is publishing: only on their explicit request.
 - **PortMaster ports follow PortMaster's rules** (`core/portmaster.md`, from its packaging docs and its AGENTS.md for agents): short standard launchers, `$ESUDO`, `$GPTOKEYB`, `pm_finish`, LF endings, no bundled system libraries, game data supplied by the player. Lint with `scripts/pm_lint.py` before installing.
+- **Official-port eligibility is an assessment, never a gate** (`core/official-port.md`): run it only when asked. Shipping a prebuilt recompiled game, leaked code or an AI-generated decomp keeps a port out of PortMaster-New, but development and personal use carry on.
 
 ## Map of this skill
 
 | Folder | Contents | Read when |
 |---|---|---|
-| `core/` | `portmaster.md`, `routes.md`, `method.md`, `cost-model.md`, `measuring.md`, `recomp-patterns.md`, `graphics-translation.md`, `build-and-layout.md`, `hardware.md`, `tried-and-failed.md` | always, as needed by the mode |
+| `core/` | `portmaster.md`, `official-port.md`, `routes.md`, `method.md`, `cost-model.md`, `measuring.md`, `recomp-patterns.md`, `graphics-translation.md`, `build-and-layout.md`, `hardware.md`, `tried-and-failed.md` | always, as needed by the mode |
 | `ports/` | `README.md` (which port am I in), one profile per port, `_template.md` | step 1 of every task |
 | `playbooks/` | `README.md` (index, per-port status), portmaster-conformance, native-world-renderer, retarget-native-engine, far-shell, adaptive-distance, hot-code-layout, vblank-pacing, memory-and-swap, reflection-rate, io-readahead | planning or implementing one of those |
 | `psp/` | `route.md` (how and why the PSP port is so fast), `index.md` (verdict per port type), then details by topic | the user asks what the PSP port teaches, or a playbook cites it |

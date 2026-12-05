@@ -48,7 +48,7 @@ Rules: core/portmaster.md. Templates: templates/portmaster/.
    - read `ports/<portdir>/log.txt`;
    - for performance, use the port's usual logs (core/measuring.md).
 
-8. **Submitting to PortMaster** is a separate decision. Follow core/portmaster.md §10 only when the user asks, after settling §11 (recompiled commercial binaries) with the PortMaster crew. Remember the multi-device testing matrix (§8): testing on only one device gets a port rejected.
+8. **Submitting to PortMaster** is a separate decision. When the user asks whether the port can be official, or before a submission, run core/official-port.md; its verdict never stops steps 1–7. Follow core/portmaster.md §10 only when the user asks, after settling §11 (recompiled commercial binaries) with the PortMaster crew. Remember the multi-device testing matrix (§8): testing on only one device gets a port rejected.
 
 ## Output
 - The staging folder;
