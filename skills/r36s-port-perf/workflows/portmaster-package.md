@@ -36,6 +36,7 @@ Rules: core/portmaster.md. Templates: templates/portmaster/.
 5. **Build the zip:** `python scripts/pm_package.py zip <staging>/<portdir> --out <dir>`, then `python scripts/pm_lint.py <dir>/<portdir>.zip`.
 
 6. **Install** (needs the user's go-ahead for this device):
+   - **DeviceHub first** (core/devicehub.md): if the user has it, `devhub install` replaces the methods below.
    - **Card mounted on the PC:** `python scripts/pm_package.py install <zip> --to <ROMs drive>`.
      - `--mode autoinstall` (default) when PortMaster is on the device;
      - `--mode manual` on a fresh dArkOS without PortMaster.

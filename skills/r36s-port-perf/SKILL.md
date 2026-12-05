@@ -10,7 +10,7 @@ You're helping one developer make their game ports run well on the R36S. Each po
 worth having. Speed work must not change what the game does, unless the user accepts a specific
 trade-off.
 
-**Version 2.3.0.** Port profiles are snapshots; each port's own backlog is current.
+**Version 2.4.0.** Port profiles are snapshots; each port's own backlog is current.
 
 ## Start every task the same way
 
@@ -59,11 +59,16 @@ Requests often span modes (diagnose → triage → plan). Move through them in t
 - **PortMaster ports follow PortMaster's rules** (`core/portmaster.md`, from its packaging docs and its AGENTS.md for agents): short standard launchers, `$ESUDO`, `$GPTOKEYB`, `pm_finish`, LF endings, no bundled system libraries, game data supplied by the player. Lint with `scripts/pm_lint.py` before installing.
 - **Official-port eligibility is an assessment, never a gate** (`core/official-port.md`): run it only when asked. A no-CD crack or any DRM circumvention, a prebuilt recompiled game, leaked code or an AI-generated decomp keeps a port out of PortMaster-New, but development and personal use carry on. Separate fixable blockers (a prebuilt or PC-built recomp) from hard nos; using AI is not by itself a hard no. Answer the assessment in chat; never write it to a `.md` file in the skill or the repo (`core/official-port.md`, Output).
 
+## Test devices (DeviceHub)
+
+Before installing on, running on or reading from a handheld, follow `core/devicehub.md`. If the user's DeviceHub
+folder isn't saved yet, ask for it with a decision pop-up. When DeviceHub is configured, use it for every device.
+
 ## Map of this skill
 
 | Folder | Contents | Read when |
 |---|---|---|
-| `core/` | `portmaster.md`, `official-port.md`, `routes.md`, `method.md`, `cost-model.md`, `measuring.md`, `recomp-patterns.md`, `graphics-translation.md`, `build-and-layout.md`, `hardware.md`, `tried-and-failed.md` | always, as needed by the mode |
+| `core/` | `portmaster.md`, `official-port.md`, `devicehub.md`, `routes.md`, `method.md`, `cost-model.md`, `measuring.md`, `recomp-patterns.md`, `graphics-translation.md`, `build-and-layout.md`, `hardware.md`, `tried-and-failed.md` | always, as needed by the mode |
 | `ports/` | `README.md` (which port am I in), one profile per port, `_template.md` | step 1 of every task |
 | `playbooks/` | `README.md` (index, per-port status), portmaster-conformance, native-world-renderer, retarget-native-engine, far-shell, adaptive-distance, hot-code-layout, vblank-pacing, memory-and-swap, reflection-rate, io-readahead | planning or implementing one of those |
 | `psp/` | `route.md` (how and why the PSP port is so fast), `index.md` (verdict per port type), then details by topic | the user asks what the PSP port teaches, or a playbook cites it |
