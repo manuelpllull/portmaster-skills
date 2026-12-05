@@ -137,7 +137,8 @@ Real "files needed" examples are celeste and stardewvalley in PortMaster-New: `r
   - a `gameinfo.xml` out of sync with the files.
 - **Packaging mistakes:** licenses in subfolders; a screenshot that isn't 640×480; nested duplicate folders; `.gitkeep` files.
 - **Hard no:** DRM-bypass or Steam-emulator tooling, and dropping an earlier porter's credit.
-- **Not eligible at all** (core/official-port.md): prebuilt recompiled games, leaked code, AI-generated decomps, extracted game assets.
+- **Hard no** (core/official-port.md): leaked code, AI-generated decomps, DRM circumvention.
+- **Rejected until fixed:** prebuilt or PC-built recompiled games, extracted game assets.
 - **PR hygiene:** one feature branch per port. Push fixes to the open PR instead of resubmitting.
 
 ## 8. Testing matrix (AGENTS.md: testing on one device only gets the port rejected)

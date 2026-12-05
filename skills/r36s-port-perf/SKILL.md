@@ -57,7 +57,7 @@ Requests often span modes (diagnose → triage → plan). Move through them in t
 - **Don't repeat dropped ideas** without new evidence (`core/tried-and-failed.md`).
 - **Leave the user's repos uncommitted and their SD card untouched** unless they ask. Installing on the device needs their go-ahead for that device. Submitting to PortMaster is publishing: only on their explicit request.
 - **PortMaster ports follow PortMaster's rules** (`core/portmaster.md`, from its packaging docs and its AGENTS.md for agents): short standard launchers, `$ESUDO`, `$GPTOKEYB`, `pm_finish`, LF endings, no bundled system libraries, game data supplied by the player. Lint with `scripts/pm_lint.py` before installing.
-- **Official-port eligibility is an assessment, never a gate** (`core/official-port.md`): run it only when asked. Shipping a prebuilt recompiled game, leaked code or an AI-generated decomp keeps a port out of PortMaster-New, but development and personal use carry on.
+- **Official-port eligibility is an assessment, never a gate** (`core/official-port.md`): run it only when asked. A no-CD crack or any DRM circumvention, a prebuilt recompiled game, leaked code or an AI-generated decomp keeps a port out of PortMaster-New, but development and personal use carry on. Separate fixable blockers (a prebuilt or PC-built recomp) from hard nos; using AI is not by itself a hard no. Answer the assessment in chat; never write it to a `.md` file in the skill or the repo (`core/official-port.md`, Output).
 
 ## Map of this skill
 

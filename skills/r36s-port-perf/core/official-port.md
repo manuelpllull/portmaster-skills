@@ -50,14 +50,16 @@ files on the device is not translating code on the device.
 Anything built from leaked source or leaked builds, however small, is a **hard no**. Never build from it or
 mention it. Public debug symbols from a released build are not a leak; unreleased source or prototype builds are.
 
-### C. AI use (R15, R16; Discord rule 9)
-- **Hard no:** AI-generated decomps, AI-generated recomps, a port made by running someone else's decomp or
-  recomp through an AI, and an AI fork of another team's work.
-- **Check upstream's AI policy (R16).** Some decomp and recomp teams ban AI contributions. Read it before
-  building on their work.
-- **Disclose AI help in the PR** (Discord rule 9). It is not held against the porter.
-- **The porter must explain every line and must have tested it.** Flag launchers, READMEs or code the user
-  hasn't read or run. Verbose AI-written launchers and READMEs are the top rejection reason (core/portmaster.md §7).
+### C. AI use (Discord rule 9; R15, R16)
+**Using AI is not a hard no.** Discord rule 9: AI is welcome as a tool; the rule is against low effort.
+- **Fine, with conditions:** AI helped write or debug the port, runtime, renderer or launcher. It is disclosed
+  in the PR, and the porter can explain it, understands it and has tested it. Judge the work on quality.
+- **Hard no:** AI-generated decomps (rule 9: never accepted). So are unreviewed, undisclosed AI submissions.
+- **Not a decomp:** output of a deterministic recompiler or lifter, even if AI helped write that tool.
+- **Unknown, ask the crew:** R15 in the reference also lists AI-generated *recomps*, and ports made by running
+  someone else's decomp or recomp through an AI. A recomp whose surrounding code is mostly AI-written may or
+  may not fall under that. Quote R15 and don't decide it either way.
+- **Check upstream's AI policy (R16)** before building on their work.
 - Help draft or polish, but don't write the user's replies to reviewers for them to paste back.
 
 ### D. Legal copies, DRM and store (R2–R7)
@@ -72,6 +74,17 @@ mention it. Public debug symbols from a released build are not a leak; unrelease
 - **Off-sale games (R7)** go to the main repo after the crew's waiting period. Recent delistings, decomps and
   disputed cases go to multiverse (R8).
 - **Taken down before (R9):** never re-add it, renamed or not.
+
+**A no-CD crack or any circumvention rules the port out (R4): Not eligible, a hard no.** This applies
+whether the port ships it, requires the player to have it, or does the same job in its own code. Always check
+this; "needs your own copy" and a hash check do not settle it. Look for:
+- the executable the port pins (SHA-256, size): notes calling it unpacked, unprotected, fixed or no-CD, an
+  emptied or oddly named section, or a hash that a store or patched retail install would not produce;
+- code, patches or stubs that skip, fake or satisfy a disc, licence, serial, online or store check (a marker file
+  the game reads to skip the check, a faked drive type or volume label, a patched-out branch, a replacement DLL);
+- search the source for `disc check`, `no-cd`, `crack`, `SafeDisc`, `SecuROM`, `DRM`, `unpacked`, `GetDriveType`.
+
+State what the code shows and what is inferred. Never say where to get such a file or how to make one.
 
 ### E. Identity of original games (R10, R11)
 Mechanics and genre may match another game. Name, logo, characters, art, music, sound effects, interface
@@ -100,17 +113,37 @@ Report these separately from A–F:
 - Size checked against upstream's own release; files ≥ 90 MB split.
 - README and testing thread match the controls in the `.ini`.
 
-## Red flags to stop at
+## Recomps: a prebuilt binary or a PC build is fixable
+
+Failing R13 today is a **blocker with a fix**, never a hard no: ship the translator and everything it needs, and
+produce the native code on the device from the player's own copy at first launch. Whether a given handheld can
+do it is an engineering question to **measure**, not to assume either way. For an R36S (core/hardware.md:
+4x Cortex-A35 in-order, ~550-650 MB usable RAM):
+- **What must run on the device:** extraction, analysis, translation, then compiling and linking, all shipped in
+  the port. No downloads (R20), no PC step.
+- **The usual wall is the C++ compiler**, not the translation. Burnout 3 PS2 lifts to ~57 MB of C++; the NFS
+  builds take ~30 minutes on a 12-core PC. On the R36S expect hours and a real out-of-memory risk (an estimate,
+  not measured).
+- **Cheapest test:** compile the largest generated translation unit on the device, recording time and peak
+  memory; then the link step. Extrapolate before designing anything.
+- **Ways to make it fit:** smaller translation units, one or two jobs at a time, lower optimisation for cold
+  code, no LTO, a resumable build, or a translator that emits machine code without a C++ compiler.
+- **Costs to state:** compiler size and licences in the package, SD space, first-launch time, heat and battery,
+  and speed lost without PGO or LTO. A temporary swapfile is a runtime change, undone on exit.
+
+## Red flags
 
 | The user says or the project shows | Verdict |
 |---|---|
-| "Decomp/recomp of <game> on GitHub", a few months old | Unvetted: not accepted |
-| Recomp release shipping a ready ARM64 binary | Blocker (R13), however well known |
-| "I asked an AI to decompile or port this" | Blocker (R15) |
+| Decomp on GitHub, only weeks or months old | Unvetted: blocker (R14) |
+| Recomp project only weeks or months old | **Caution, not a hard no.** The reference's red-flag table groups it with unvetted decomps, and cites "unvetted upstream" in one rejection, but R14's vetting terms are written for decomps. Ask the crew |
+| Recomp release shipping a ready binary, or built on a PC | Fixable blocker (R13), see above |
+| AI-generated decomp | Hard no |
+| AI-written port code | Not a red flag by itself (C) |
 | Source "found online", dev build, prototype, leaked branch | Stop, never build or mention it (R15) |
 | "Abandonware" or "get the ROM/ISO from archive.org" | Blocker: not a licence (R1, R3) |
 | Needs `prod.keys`, title keys, BIOS, decryption | Blocker (R4) |
-| Emulator swapped in for `steam_api`, crack, no-CD exe | Blocker (R4) |
+| Emulator swapped in for `steam_api`, crack, no-CD exe | Hard no (R4) |
 | Only an old version works, and it's still sold | Blocker (R6) |
 | Original game copying another game's name, art or music | Blocker (R10, R11) |
 
@@ -118,15 +151,25 @@ Report these separately from A–F:
 
 | Verdict | When |
 |---|---|
-| **Eligible** | A–F pass; only G items remain |
-| **Eligible after changes** | A recomp that ships a prebuilt binary becomes on-device translation (R13); a decomp moves to multiverse (R14, R8); a wrong version becomes the buyable one (R6). Say which change |
-| **Unknown** | The crew must decide: Nintendo or Capcom brands, delisted games, a disputed case (R8, R7) |
-| **Not eligible** | A hard no from B, C or any red flag |
+| **Eligible** | A-F pass; only G items remain |
+| **Eligible after changes** | Every blocker has a fix: on-device translation instead of a prebuilt or PC build (R13), removing assets or downloads, multiverse for a decomp (R8, R14), the buyable version (R6). Say which change and whether it is proven to work |
+| **Unknown** | The crew must decide: actively marketed brands, delisted games, a young recomp, AI-written recomp work (R7, R8, R15) |
+| **Not eligible** | A hard no: leaks, an AI-generated decomp, a no-CD crack or DRM circumvention the port depends on |
+
+Never call a fixable blocker a hard no. For each one say "as it stands" and what removes it. A circumvention in
+an optional feature rules the port out as it stands; say whether removing the feature clears it.
+
+## Platform is not a criterion
+
+The check asks only whether the port follows the PortMaster rules and packaging. The target device or
+console never changes a verdict. Judge the port against R1–R22 and the packaging items, and leave the
+platform out of the reasoning.
 
 ## Output
+- **Answer in chat only.** An assessment never writes a `.md` file, to this skill, the repo or anywhere else, unless the user explicitly asks for a file. Don't add worked examples of assessed ports to the skill.
 - One line: the verdict, and that development and personal use carry on regardless.
 - A table of A–G: finding, evidence (file or commit), rule number, verdict.
 - For each blocker: the change that removes it, its rough cost, and the rule it satisfies.
 - Where it would go: main repo, multiverse, or the crew decides.
 - Questions for the crew, worded for the user to ask in the public Discord channels (the guidelines ask people not to DM staff).
-- Record the verdict and date in the port profile's "Packaging" section.
+- Record the verdict in a port profile only if the user asks.
